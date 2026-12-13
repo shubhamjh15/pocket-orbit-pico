@@ -5,6 +5,21 @@ PICO Emulator, so it is built on a laptop that already went through the official
 (the same one used for Worldsmith: Unity 6 with Android Build Support, `pico-cli` and the
 standalone PICO Emulator).
 
+## One command, no Claude Code session needed
+
+`tools/build-all.ps1` builds Pocket Orbit and Worldsmith with the installed Unity Editor, installs both on
+the PICO Emulator with `pico-cli`, and with `-Release` publishes the Worldsmith APK as a GitHub release.
+Start the PICO Emulator first, then in PowerShell, in your SpaceProgram folder:
+
+```powershell
+if (!(Test-Path pocket-orbit-pico)) { git clone https://github.com/shubhamjh15/pocket-orbit-pico } else { git -C pocket-orbit-pico pull }
+powershell -ExecutionPolicy Bypass -File pocket-orbit-pico\tools\build-all.ps1
+```
+
+Add `-Release` to the second line to publish Worldsmith's APK too (needs the GitHub CLI signed in with
+`gh auth login`). Build logs land next to each APK in `unity\Builds`. If the script can't find Unity,
+pass `-Unity "C:\path\to\Unity.exe"`.
+
 ## One prompt for Claude Code on the laptop
 
 The repo already holds the whole PICO OS 6 Unity project: packages, project settings, the PICO XR

@@ -62,6 +62,7 @@ unity/Packages, ProjectSettings, Assets/XR, Assets/Resources
                     XR Hands, XR Interaction Toolkit, Input System, URP
 unity/Assets/Scenes/PocketOrbit.unity   the passthrough scene (XR Origin + PocketOrbitApp)
 unity/Assets/Editor/PocketOrbitBuild.cs reproducible APK build (arm64 headset + x86_64 emulator)
+tools/build-all.ps1 one PowerShell command that builds and installs both PICO apps
 docs/SETUP.md       building and testing the APK on a laptop
 ```
 
