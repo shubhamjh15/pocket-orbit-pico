@@ -1,0 +1,19 @@
+{
+  "name": "PocketOrbit.Runtime",
+  "rootNamespace": "PocketOrbit",
+  "references": [
+    "PocketOrbit.Core",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem",
+    "Unity.XR.Hands"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "noEngineReferences": false,
+  "versionDefines": [
+    { "name": "com.unity.inputsystem", "expression": "1.0.0", "define": "PO_INPUT_SYSTEM" },
+    { "name": "com.unity.xr.hands", "expression": "1.3.0", "define": "PO_XR_HANDS" }
+  ]
+}

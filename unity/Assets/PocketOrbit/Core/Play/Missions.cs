@@ -189,12 +189,16 @@ namespace PocketOrbit.Core.Play
 
         public MissionRunner(IEnumerable<Mission> missions) => Missions = new List<Mission>(missions);
 
-        public static MissionRunner Default(Vec3 planetPosition) => new MissionRunner(new Mission[]
+        /// <summary>Where the beacon ring hangs relative to the planet unless the app says otherwise.</summary>
+        public static readonly Vec3 DefaultBeaconOffset = new Vec3(-0.32, 0.05, 0.0);
+
+        /// <summary>The six missions in teaching order. beaconOffset lets the app hang the ring to the user's left.</summary>
+        public static MissionRunner Default(Vec3 planetPosition, Vec3? beaconOffset = null) => new MissionRunner(new Mission[]
         {
             new FirstLap(),
             new PerfectCircle(),
             new CloseShave(),
-            new Beacon(planetPosition + new Vec3(-0.32, 0.05, 0.0)),
+            new Beacon(planetPosition + (beaconOffset ?? DefaultBeaconOffset)),
             new CrowdedSky(),
             new Goodbye(),
         });
