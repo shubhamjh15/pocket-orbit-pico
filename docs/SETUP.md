@@ -1,31 +1,32 @@
 # Building Pocket Orbit for PICO
 
-The simulation and missions are plain C# and are tested in CI. The PICO project settings, the scene
-and the APK need Unity and the PICO Emulator, so they are made on a laptop that already went through
-the official PICO Unity setup (the same one used for Worldsmith: Unity 6 with Android Build Support,
-`pico-cli`, the PICO OS 6 Unity SDK and the standalone PICO Emulator).
+The simulation and missions are plain C# and are tested in CI. Only the APK needs Unity and the
+PICO Emulator, so it is built on a laptop that already went through the official PICO Unity setup
+(the same one used for Worldsmith: Unity 6 with Android Build Support, `pico-cli` and the
+standalone PICO Emulator).
 
 ## One prompt for Claude Code on the laptop
 
+The repo already holds the whole PICO OS 6 Unity project: packages, project settings, the PICO XR
+loader settings, URP settings and the `PocketOrbit` scene with the XR Origin and the app wired up.
+The laptop only has to open it, build it and test it.
+
 ```text
-Clone https://github.com/shubhamjh15/pocket-orbit-pico into the SpaceProgram folder.
+Clone https://github.com/shubhamjh15/pocket-orbit-pico into the SpaceProgram folder and open unity/
+in the same Unity 6 version used for Worldsmith (Android Build Support installed).
 
-Make unity/ a Unity 6 project in XR Mode the same way as Cup Toss: the official PICOXR template,
-the PICO OS 6 SDK packages, XR Interaction Toolkit, Input System and XR Hands, passthrough on,
-hands only. Keep everything already in unity/Assets/PocketOrbit exactly as it is.
-
-1. Fix any compile errors without changing behaviour, and run the EditMode tests in
-   unity/Assets/PocketOrbit/Tests (all must pass).
-2. Create Assets/Scenes/PocketOrbit.unity: the XR Origin rig from the template with passthrough,
-   a directional light, and an empty object named PocketOrbit with the PocketOrbitApp component.
-   Assign the XR Origin to xrOrigin and the head camera to head. Make it the only scene in Build Settings.
-   Add "Sprites/Default" to Always Included Shaders if lines render magenta.
-3. Build the APK, install it on the emulator with pico-cli, launch it and use the emulator's hands
-   (or the mouse) to throw a moon sideways past the planet. Check the path line appears while
-   pinching and the moon orbits after release.
-4. Commit ProjectSettings/, Packages/ (manifest and lock file) and the scene, and push to main.
-   Do not commit Library/, Temp/, Builds/ or the APK.
-5. Tell me what worked and paste any errors.
+1. Let Unity resolve packages and import. Fix any compile errors without changing behaviour, and
+   run the EditMode tests in unity/Assets/PocketOrbit/Tests (all must pass).
+2. Open Assets/Scenes/PocketOrbit.unity and check the PocketOrbit object has its xrOrigin and head
+   set. Add "Sprites/Default" to Always Included Shaders if lines render magenta.
+3. Build with:
+   Unity -batchmode -quit -projectPath unity -buildTarget Android
+         -executeMethod PocketOrbitBuild.BuildAndroid -outputPath Builds/PocketOrbit.apk
+4. Install it on the PICO Emulator with pico-cli, launch it and use the emulator's hands (or the
+   mouse) to throw a moon sideways past the planet. Check the path line appears while pinching and
+   the moon orbits after release. Take a screenshot of an orbit.
+5. Commit any fixes and push to main. Do not commit Library/, Temp/, Builds/ or the APK.
+6. Tell me what worked and paste any errors.
 ```
 
 ## Running the tests without Unity

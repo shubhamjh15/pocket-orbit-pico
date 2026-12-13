@@ -57,7 +57,12 @@ unity/Assets/PocketOrbit/
   Runtime/     Unity: hands (XR Hands on PICO's OpenXR runtime), views, sounds, the app
   Tests/       37 EditMode tests, also run in CI with plain .NET
 tools/core-tests/   the CI test project
-docs/SETUP.md       turning the folder into the PICO build on a laptop
+unity/Packages, ProjectSettings, Assets/XR, Assets/Resources
+                    the PICO OS 6 Unity project: PICO Unity SDK (com.bytedance.pico.xr),
+                    XR Hands, XR Interaction Toolkit, Input System, URP
+unity/Assets/Scenes/PocketOrbit.unity   the passthrough scene (XR Origin + PocketOrbitApp)
+unity/Assets/Editor/PocketOrbitBuild.cs reproducible APK build (arm64 headset + x86_64 emulator)
+docs/SETUP.md       building and testing the APK on a laptop
 ```
 
 All sounds are synthesised in code at start-up and all visuals are built from primitives,
@@ -66,8 +71,11 @@ so there are no binary assets.
 ## Status
 
 - Core physics and missions: done, 37 tests passing in CI.
-- Unity runtime: written; the PICO OS 6 project settings, scene and APK are made on a laptop with
-  Unity and the PICO Emulator (see [docs/SETUP.md](docs/SETUP.md)). That build is in progress.
+- Unity runtime: written.
+- PICO OS 6 project: in the repo. It uses the same PICO Unity SDK setup that runs Worldsmith in the
+  PICO Emulator, with passthrough on and an Android id of `com.shubhamjh15.pocketorbit`.
+- APK: not built yet. The build and the emulator test happen on a laptop with Unity
+  (see [docs/SETUP.md](docs/SETUP.md)).
 
 ## Made with AI
 
