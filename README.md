@@ -61,7 +61,7 @@ unity/Packages, ProjectSettings, Assets/XR, Assets/Resources
                     the PICO OS 6 Unity project: PICO Unity SDK (com.bytedance.pico.xr),
                     XR Hands, XR Interaction Toolkit, Input System, URP
 unity/Assets/Scenes/PocketOrbit.unity   the passthrough scene (XR Origin + PocketOrbitApp)
-unity/Assets/Editor/PocketOrbitBuild.cs reproducible APK build (arm64 headset + x86_64 emulator)
+unity/Assets/Editor/PocketOrbitBuild.cs reproducible arm64 APK build for the headset
 tools/build-all.ps1 one PowerShell command that builds and installs both PICO apps
 docs/SETUP.md       building and testing the APK on a laptop
 ```
