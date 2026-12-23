@@ -81,6 +81,23 @@ namespace PocketOrbit.Tests
         }
 
         [Test]
+        public void ReportsEachFinishedLapOnce()
+        {
+            var w = TestWorlds.WithPlanet();
+            var moon = TestWorlds.CircularMoon(w, 0.25);
+            var laps = new LapCounter();
+            laps.Update(w);
+            var reported = 0;
+            for (var i = 0; i < (int)(6.0 * 2.5 / OrbitWorld.Substep); i++)
+            {
+                w.StepOnce(OrbitWorld.Substep);
+                laps.Update(w);
+                foreach (var id in laps.Completed) if (id == moon.Id) reported++;
+            }
+            Assert.That(reported, Is.EqualTo(2));
+        }
+
+        [Test]
         public void AMoonThatEscapesNeverCountsALap()
         {
             var w = TestWorlds.WithPlanet();

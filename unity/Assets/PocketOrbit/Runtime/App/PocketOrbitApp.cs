@@ -123,6 +123,9 @@ namespace PocketOrbit
             if (_world.Events.Count > 256) _world.Events.RemoveRange(0, _world.Events.Count - 64);
 
             _laps.Update(_world);
+            // A soft chime as each moon closes a lap, so a stable orbit can be heard as well as seen.
+            foreach (var id in _laps.Completed)
+                if (_views.TryGetValue(id, out var lapped)) _tones.Lap(lapped.transform.position);
             _ctx.DeltaTime = dt;
             var finished = _missions.Update(_ctx);
             if (finished != null)

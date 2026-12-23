@@ -56,6 +56,8 @@ namespace PocketOrbit.Views
         public void Merge(Vector3 at) => Play(_chime, at, 0.6f, 1.2f);
         public void Escape(Vector3 at) => Play(_whistle, at, 0.6f, 1f);
         public void MissionDone(Vector3 at) => Play(_chime, at, 1f, 1f);
+        /// <summary>A small, high, quiet version of the chime each time a moon closes a lap.</summary>
+        public void Lap(Vector3 at) => Play(_chime, at, 0.25f, 1.5f);
 
         private void Play(AudioClip clip, Vector3 at, float volume, float pitch)
         {
